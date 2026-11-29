@@ -1,3 +1,8 @@
+.DS_Store
+# include the dataset later, after preprocessing
+dataset-uci.xlsx
+proposal.pdf
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
