@@ -4,11 +4,18 @@ This project uses and compare logistic regression, 1D convolutional neural netwo
 
 ## File Descriptions (TODO)
 
-- `file` : 1 line descriptions
+- `project.ipynb` : Jupyter notebook that demonstrates our project.
+- `project.html` : An .html version of our notebook above, so it's easier to see cell outputs.
+- `dataset.csv` : The Neurofibromatosis Type 1 preprocessed dataset with columns with missing values removed.
+- `README.md` : Contains 1 line descriptions of each file in this directory.
+- `.gitignore` : Contains files to not track when using Git.
+- `src/`
+  - `process_dataset.py` : Run this file to download the Neurofibromatosis Type 1 dataset, extract our desired features, and save as `dataset.csv`.
+  - `file` : 1 line descriptions TODO!!!
 
 ## Requirements
 
-- Python 3.11 - 3.14
+- Python 3.11+
 
 ## Setup
 
@@ -25,6 +32,14 @@ Create and use a virtual environment:
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Download Dataset (optional)
+
+Run this to download the dataset from the UCI archive
+
+```sh
+python src/process_dataset.py
 ```
 
 ## Model training

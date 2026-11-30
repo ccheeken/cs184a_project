@@ -1,5 +1,4 @@
 .DS_Store
-# include the dataset later, after preprocessing
 dataset-uci.xlsx
 proposal.pdf
 

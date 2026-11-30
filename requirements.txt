@@ -1,3 +1,7 @@
-sklearn
+scikit-learn
 torch
 matplotlib
+pandas
+
+requests
+ipykernel
