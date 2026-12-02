@@ -79,7 +79,7 @@ class LSTM(torch.nn.Module):
         out = self.mlp(out) # logit
         return out
 
-    def fit(self, X : torch.Tensor, y : torch.Tensor) -> torch.Tensor:
+    def fit(self, X : torch.Tensor, y : torch.Tensor) -> LSTM:
         """
         Fit the model to data matrix X and target(s) y.
 
@@ -108,7 +108,15 @@ class LSTM(torch.nn.Module):
 
     @torch.no_grad()
     def predict(self, X : torch.Tensor) -> torch.Tensor:
-        """ Predict output class using forward() """
+        """
+        Predict output class using forward()
+
+        params
+            X     : training input data
+        returns
+            y_hat : predicted class {0,1}
+        """
         y_hat = self.forward(X)      # logits
         y_hat = torch.sigmoid(y_hat) # class probabilities
-        return torch.round(y_hat)    # 0 or 1
+        y_hat = torch.round(y_hat)   # 0 or 1
+        return y_hat
