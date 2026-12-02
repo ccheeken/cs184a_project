@@ -1,3 +1,5 @@
+# helper module that handles and formats the dataset
+
 import pandas as pd
 import torch
 from torch.utils.data import Dataset
@@ -8,11 +10,13 @@ TARGET_COL = "Case Type"
 
 def get_dataset(path : str="dataset.csv") -> tuple[torch.Tensor, torch.Tensor]:
     """
-    returns the input matrix and output labels from the given path
+    Returns the input matrix and output labels from the given path.
 
     params
+    ------
         path : name of path where the NF1 dataset's .csv file is
     returns
+    ------
         X    : input matrix of shape (num samples, feature dim)
         y    : output target labels of shape (num samples, 1 class label)
     """
@@ -26,9 +30,11 @@ def get_dataset(path : str="dataset.csv") -> tuple[torch.Tensor, torch.Tensor]:
 
 
 class NF1_Dataset(Dataset):
+    """ Dataset class helper to pass into torch.utils.data.DataLoader() to make training easier. """
     def __init__(self, X : torch.Tensor, y : torch.Tensor) -> None:
         """
         params
+        ------
             X : name of path where the NF1 dataset's .csv file is
         """
         self.X = X

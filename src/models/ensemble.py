@@ -11,6 +11,7 @@ class EnsembleClassifier(torch.nn.Module):
     def __init__(self, input_size : int, hidden_size : int=64) -> None:
         """
         params
+        ------
             input_size  : number of features in input
             hidden_size : number of hidden units per layer
         """
@@ -52,6 +53,7 @@ class EnsembleClassifier(torch.nn.Module):
         Training loop.
 
         params
+        ------
             X : input
             y : output
         """
@@ -60,3 +62,17 @@ class EnsembleClassifier(torch.nn.Module):
 
         raise NotImplementedError
         return self
+
+    @torch.no_grad()
+    def predict(self, X : torch.Tensor) -> torch.Tensor:
+        """
+        Predict output class using forward().
+
+        params
+        ------
+            X     : training input data
+        returns
+        ------
+            y_hat : predicted class {0,1}
+        """
+        raise NotImplementedError

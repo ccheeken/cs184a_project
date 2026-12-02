@@ -7,6 +7,7 @@ class CNN1D(torch.nn.Module):
     def __init__(self):
         """
         params
+        ------
             ...
         """
         super().__init_()
@@ -17,8 +18,10 @@ class CNN1D(torch.nn.Module):
         Forward pass of the module.
 
         params
+        ------
             X   : input
         returns
+        ------
             out : output logits
         """
         raise NotImplementedError
@@ -28,6 +31,7 @@ class CNN1D(torch.nn.Module):
         Fit the model to data matrix X and target(s) y.
 
         params
+        ------
             X : training input data
             y : training target values
         """
@@ -41,8 +45,10 @@ class CNN1D(torch.nn.Module):
         Predict output class using forward()
 
         params
+        ------
             X     : training input data
         returns
+        ------
             y_hat : predicted class {0,1}
         """
         raise NotImplementedError

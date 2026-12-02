@@ -17,6 +17,7 @@ class LSTM(torch.nn.Module):
                  batch_size  : int=20) -> None:
         """
         params
+        ------
             input_size  : number of features in input
             hidden_size : number of hidden units per layer, first element is for the LSTM encoder, rest are for MLP half
             activation  : activation function (class type) for each layer
@@ -41,13 +42,15 @@ class LSTM(torch.nn.Module):
                         hidden_size : tuple[int],
                         activation  : torch.nn.Module) -> list[torch.nn.Module]:
         """
-        Returns a list of layers used in MLP, to be unpacked in torch.nn.Sequential
+        Returns a list of layers used in MLP, to be unpacked in torch.nn.Sequential().
 
         params
+        ------
             input_size  : number of features in input
             hidden_size : number of hidden units per layer
             activation  : activation function (class type) for each layer
         returns
+        ------
             mlp_layers  : a list of layers and their activation functions
         """
         mlp_layers = []
@@ -61,11 +64,13 @@ class LSTM(torch.nn.Module):
 
     def forward(self, X : torch.Tensor) -> torch.Tensor:
         """
-        Forward pass of module, outputs logits
+        Forward pass of module, outputs logits.
 
         params
-            X   : input
+        ------
+            X   : input matrix
         returns
+        ------
             out : output logits
         """
         # reshape to : (batch_size, sequence_length==feature dim, input_size==1)
@@ -84,6 +89,7 @@ class LSTM(torch.nn.Module):
         Fit the model to data matrix X and target(s) y.
 
         params
+        ------
             X : training input data
             y : training target values
         """
@@ -109,11 +115,13 @@ class LSTM(torch.nn.Module):
     @torch.no_grad()
     def predict(self, X : torch.Tensor) -> torch.Tensor:
         """
-        Predict output class using forward()
+        Predict output class using forward().
 
         params
+        ------
             X     : training input data
         returns
+        ------
             y_hat : predicted class {0,1}
         """
         y_hat = self.forward(X)      # logits
