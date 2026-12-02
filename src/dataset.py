@@ -18,13 +18,13 @@ def get_dataset(path : str="dataset.csv") -> tuple[torch.Tensor, torch.Tensor]:
     returns
     ------
         X    : input matrix of shape (num samples, feature dim)
-        y    : output target labels of shape (num samples, 1 class label)
+        y    : output target labels of shape (num samples,)
     """
     data = pd.read_csv(path)
     
     # dataframe -> np array -> tensor
     X = torch.from_numpy(data.loc[:, data.columns != TARGET_COL].to_numpy(copy=True)).to(torch.float32)
-    y = torch.from_numpy(data[TARGET_COL].to_numpy(copy=True)).to(torch.float32).unsqueeze(1)
+    y = torch.from_numpy(data[TARGET_COL].to_numpy(copy=True)).to(torch.float32)
 
     return X, y
 

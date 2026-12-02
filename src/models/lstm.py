@@ -14,7 +14,7 @@ class LSTM(torch.nn.Module):
                  optimizer   : torch.optim.Optimizer=torch.optim.Adam,
                  lr          : float=0.001,
                  max_iter    : int=200,
-                 batch_size  : int=20) -> None:
+                 batch_size  : int=32) -> None:
         """
         params
         ------
@@ -68,10 +68,10 @@ class LSTM(torch.nn.Module):
 
         params
         ------
-            X   : input matrix
+            X   : input matrix  (2D)
         returns
         ------
-            out : output logits
+            out : output logits (2D, column vector)
         """
         # reshape to : (batch_size, sequence_length==feature dim, input_size==1)
         out = X.unsqueeze(-1)
@@ -90,9 +90,12 @@ class LSTM(torch.nn.Module):
 
         params
         ------
-            X : training input data
-            y : training target values
+            X : training input data of shape (num (batch) samples, feature dim)
+            y : training target values (num (batch) samples,)
         """
+        # convert to column vector
+        y = y.unsqueeze(1)
+
         criterion = torch.nn.BCEWithLogitsLoss()
         dataset = NF1_Dataset(X, y)
         loader = torch.utils.data.DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
@@ -119,12 +122,12 @@ class LSTM(torch.nn.Module):
 
         params
         ------
-            X     : training input data
+            X     : 2D training input data
         returns
         ------
-            y_hat : predicted class {0,1}
+            y_hat : 1D predicted class {0,1}
         """
-        y_hat = self.forward(X)      # logits
+        y_hat = self.forward(X)      # logits (2d column vector)
         y_hat = torch.sigmoid(y_hat) # class probabilities
         y_hat = torch.round(y_hat)   # 0 or 1
-        return y_hat
+        return y_hat.squeeze(1)      # convert to 1d row
