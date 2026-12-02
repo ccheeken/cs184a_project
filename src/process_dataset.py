@@ -13,10 +13,15 @@ def zip_to_xlsx(zip_file : str, xlsx_file : str):
         zObject.extract(xlsx_file)
 
 
-def xlsx_to_csv(xlsx_file : str, csv_file : str, excluded_cols : set):
+def xlsx_to_csv(xlsx_file : str, csv_file : str):
     """ Saves the xlsx file as a csv file, after removing columns with missing values """    
     # load xlsx file
-    df = pd.read_excel(xlsx_file, index_col=0, usecols=lambda c : c not in excluded_cols)
+    df = pd.read_excel(xlsx_file, index_col=0)
+
+    # only include columns with no missing values
+    df = df.loc[:, ~df.isna().any()] # cols
+    # df = df[~df.isna().any(axis=1)] # or rows, if we want
+
     # save as csv (so we can view it in VSCode)
     df.to_csv(csv_file, index=False)
 
@@ -45,9 +50,8 @@ def download_dataset():
     # unzip file, extract the xlsx file
     zip_to_xlsx(zip_file, xlsx_file)
 
-    # save as csv file, exclude these columns that have missing values
-    excluded_cols = {"Age of Mother", "Age of Father", "Age at First Diagnosis"}
-    xlsx_to_csv(xlsx_file, csv_file, excluded_cols)
+    # save as csv file and remove columns with missing values
+    xlsx_to_csv(xlsx_file, csv_file)
 
     # remove temporary zip and xlsx files
     delete_files(zip_file, xlsx_file)
