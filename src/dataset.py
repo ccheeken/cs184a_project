@@ -13,14 +13,14 @@ def get_dataset(path : str="dataset.csv") -> tuple[torch.Tensor, torch.Tensor]:
     params
         path : name of path where the NF1 dataset's .csv file is
     returns
-        X    : 2D input matrix
-        y    : 1D output target labels
+        X    : input matrix of shape (num samples, feature dim)
+        y    : output target labels of shape (num samples, 1 class label)
     """
     data = pd.read_csv(path)
     
     # dataframe -> np array -> tensor
-    X = torch.from_numpy(data[TARGET_COL].values)
-    y = torch.from_numpy(data.loc[:, data.columns != TARGET_COL].values)
+    X = torch.from_numpy(data.loc[:, data.columns != TARGET_COL].to_numpy(copy=True)).to(torch.float32)
+    y = torch.from_numpy(data[TARGET_COL].to_numpy(copy=True)).to(torch.float32).unsqueeze(1)
 
     return X, y
 

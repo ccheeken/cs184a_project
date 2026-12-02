@@ -1,13 +1,14 @@
 # LSTM module for EnsembleClassifier
 
 import torch
+import tqdm
 from src.dataset import NF1_Dataset
 
 
 class LSTM(torch.nn.Module):
     """ LSTM module for binary classification """
     def __init__(self,
-                 input_size  : int,
+                 lstm_layers : int=3,
                  hidden_size : tuple=(64,),
                  activation  : torch.nn.Module=torch.nn.ReLU,
                  optimizer   : torch.optim.Optimizer=torch.optim.Adam,
@@ -17,7 +18,7 @@ class LSTM(torch.nn.Module):
         """
         params
             input_size  : number of features in input
-            hidden_size : number of hidden units per layer
+            hidden_size : number of hidden units per layer, first element is for the LSTM encoder, rest are for MLP half
             activation  : activation function (class type) for each layer
             optimizer   : optimizer (class type) to use during training
             lr          : learning rate
@@ -26,11 +27,12 @@ class LSTM(torch.nn.Module):
         """
         super().__init__()
 
-        self.lstm = torch.nn.LSTM(input_size=input_size, hidden_size=hidden_size, batch_first=True) # 1 layer
-        self.mlp  = torch.nn.Sequential(*LSTM._get_mlp_layers(input_size, hidden_size, activation))
+        self.lstm = torch.nn.LSTM(input_size=1, hidden_size=hidden_size[0], num_layers=lstm_layers, batch_first=True) # 3 layers
+        self.mlp  = torch.nn.Sequential(*LSTM._get_mlp_layers(lstm_layers * hidden_size[0], hidden_size[1:], activation))
 
         self.optimizer  = optimizer(self.parameters(), lr)
 
+        self.lstm_layers = lstm_layers
         self.max_iter = max_iter
         self.batch_size = batch_size
 
@@ -66,11 +68,15 @@ class LSTM(torch.nn.Module):
         returns
             out : output logits
         """
+        # reshape to : (batch_size, sequence_length==feature dim, input_size==1)
+        out = X.unsqueeze(-1)
+
         # LSTM
-        output, (hn, cn) = self.lstm(X) # output, (final hidden state, final cell state)
-        out = hn[0] # the last (nth) hidden state in the last (0th) layer
+        output, (hn, cn) = self.lstm(out)  # output, (final hidden state, final cell state)
+        out = torch.cat(tuple(hn), dim=-1) # hn.shape = (num_layers=3, batch_size, hidden_size)
+        
         # MLP
-        out = self.fc(out) # logit
+        out = self.mlp(out) # logit
         return out
 
     def fit(self, X : torch.Tensor, y : torch.Tensor) -> torch.Tensor:
@@ -86,8 +92,9 @@ class LSTM(torch.nn.Module):
         loader = torch.utils.data.DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
 
         # training loop
-        for epoch in range(self.max_iter):
-            for Xb, yb in (loader):
+        # for epoch in range(self.max_iter):
+        for epoch in tqdm.tqdm(range(self.max_iter)):
+            for Xb, yb in loader:
                 # forward pass
                 yb_hat = self.forward(Xb)     # logits
                 loss = criterion(yb_hat, yb)  # calculate loss
@@ -99,6 +106,7 @@ class LSTM(torch.nn.Module):
 
         return self
 
+    @torch.no_grad()
     def predict(self, X : torch.Tensor) -> torch.Tensor:
         """ Predict output class using forward() """
         y_hat = self.forward(X)      # logits
