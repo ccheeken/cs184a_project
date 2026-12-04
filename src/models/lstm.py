@@ -101,8 +101,8 @@ class LSTM(torch.nn.Module):
         loader = torch.utils.data.DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
 
         # training loop
-        # for epoch in range(self.max_iter):
-        for epoch in tqdm.tqdm(range(self.max_iter)):
+        for epoch in range(self.max_iter):
+        # for epoch in tqdm.tqdm(range(self.max_iter)):
             for Xb, yb in loader:
                 # forward pass
                 yb_hat = self.forward(Xb)     # logits
