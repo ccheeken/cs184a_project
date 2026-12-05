@@ -32,6 +32,7 @@ Create and use a virtual environment:
 
 ```sh
 # using macOS
+cd project
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -39,15 +40,11 @@ pip install -r requirements.txt
 
 ## Download Dataset (optional)
 
-Run this to download the dataset from the UCI archive
+Run this to download the dataset (and remove columns with missing values) from the UCI archive
 
 ```sh
 python src/process_dataset.py
 ```
-
-## Model training
-
-TODO...
 
 ## Results
 

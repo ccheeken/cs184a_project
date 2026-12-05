@@ -21,7 +21,7 @@ from src.models.ensemble import EnsembleClassifier
 
 def print_metrics(y : torch.Tensor, y_hat : torch.Tensor) -> None:
     """
-    Prints accuracy, precision, recall, and F1 scores.
+    Shows confusion matrix and prints accuracy, precision, recall, and F1 scores.
 
     params
     ------

@@ -232,11 +232,14 @@ def grid_search(model : LogisticRegression | CNN1D | LSTM | MLPClassifier | SVC 
     ------
         best_hp : best hyperparameters based on validation accuracy
         results : dataframe containing hyperparameter combinations and training / validation accuracy, precision, recall, and f1 score metrics
+    example
+    ------
+        best_hp, results = grid_search(LSTM, X_tr, y_tr, lstm_layers=[1,3,6], hidden_size=[(64,),(16,16),(32,16)], lr=[0.001])
     """
     if len(hp) < 1:
         return {}, pd.DataFrame([])
     
-    kfold = KFold(k)
+    kfold = KFold(k, shuffle=True)
     results = []
 
     def add_result(config : dict[str, list]) -> None:
