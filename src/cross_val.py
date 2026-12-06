@@ -51,28 +51,28 @@ def sweep(
     kfold = KFold(k)
 
     # # initialize return values
-    # tp/fp/tn/fn for training and test
-    tp_tr = np.zeros(n)
-    tp_te = np.zeros(n)
-    fp_tr = np.zeros(n)
-    fp_te = np.zeros(n)
-    tn_tr = np.zeros(n)
-    tn_te = np.zeros(n)
-    fn_tr = np.zeros(n)
-    fn_te = np.zeros(n)
+    # # tp/fp/tn/fn for training and test
+    # tp_tr = np.zeros(n)
+    # tp_te = np.zeros(n)
+    # fp_tr = np.zeros(n)
+    # fp_te = np.zeros(n)
+    # tn_tr = np.zeros(n)
+    # tn_te = np.zeros(n)
+    # fn_tr = np.zeros(n)
+    # fn_te = np.zeros(n)
 
-    # # accuracy
-    # acc_tr  = np.zeros(n)
-    # acc_te  = np.zeros(n)
-    # # precision
-    # prec_tr = np.zeros(n)
-    # prec_te = np.zeros(n)
-    # # recall
-    # rec_tr  = np.zeros(n)
-    # rec_te  = np.zeros(n)
-    # # f1 score
-    # f1_tr   = np.zeros(n)
-    # f1_te   = np.zeros(n)
+    # accuracy
+    acc_tr  = np.zeros(n)
+    acc_te  = np.zeros(n)
+    # precision
+    prec_tr = np.zeros(n)
+    prec_te = np.zeros(n)
+    # recall
+    rec_tr  = np.zeros(n)
+    rec_te  = np.zeros(n)
+    # f1 score
+    f1_tr   = np.zeros(n)
+    f1_te   = np.zeros(n)
 
 
     # find the train / test errors for each values
@@ -94,46 +94,46 @@ def sweep(
             yh_te = model.predict(X_te)
 
             # record metrics
-            tp_tr[i] += np.count_nonzero((y_tr == 1) & (yh_tr == 1))
-            tp_te[i] += np.count_nonzero((y_te == 1) & (yh_te == 1))
-            fp_tr[i] += np.count_nonzero((y_tr == 0) & (yh_tr == 1))
-            fp_te[i] += np.count_nonzero((y_te == 0) & (yh_te == 1))
-            tn_tr[i] += np.count_nonzero((y_tr == 0) & (yh_tr == 0))
-            tn_te[i] += np.count_nonzero((y_te == 0) & (yh_te == 0))
-            fn_tr[i] += np.count_nonzero((y_tr == 1) & (yh_tr == 0))
-            fn_te[i] += np.count_nonzero((y_te == 1) & (yh_te == 0))
+            # tp_tr[i] += np.count_nonzero((y_tr == 1) & (yh_tr == 1))
+            # tp_te[i] += np.count_nonzero((y_te == 1) & (yh_te == 1))
+            # fp_tr[i] += np.count_nonzero((y_tr == 0) & (yh_tr == 1))
+            # fp_te[i] += np.count_nonzero((y_te == 0) & (yh_te == 1))
+            # tn_tr[i] += np.count_nonzero((y_tr == 0) & (yh_tr == 0))
+            # tn_te[i] += np.count_nonzero((y_te == 0) & (yh_te == 0))
+            # fn_tr[i] += np.count_nonzero((y_tr == 1) & (yh_tr == 0))
+            # fn_te[i] += np.count_nonzero((y_te == 1) & (yh_te == 0))
 
-            # acc_tr[i]  += accuracy_score(y_tr, yh_tr)
-            # acc_te[i]  += accuracy_score(y_te, yh_te)
-            # prec_tr[i] += precision_score(y_tr, yh_tr, zero_division=0)
-            # prec_te[i] += precision_score(y_te, yh_te, zero_division=0)
-            # rec_tr[i]  += recall_score(y_tr, yh_tr, zero_division=0)
-            # rec_te[i]  += recall_score(y_te, yh_te, zero_division=0)
-            # f1_tr[i]   += f1_score(y_tr, yh_tr, zero_division=0)
-            # f1_te[i]   += f1_score(y_te, yh_te, zero_division=0)
+            acc_tr[i]  += accuracy_score(y_tr, yh_tr)
+            acc_te[i]  += accuracy_score(y_te, yh_te)
+            prec_tr[i] += precision_score(y_tr, yh_tr, zero_division=0)
+            prec_te[i] += precision_score(y_te, yh_te, zero_division=0)
+            rec_tr[i]  += recall_score(y_tr, yh_tr, zero_division=0)
+            rec_te[i]  += recall_score(y_te, yh_te, zero_division=0)
+            f1_tr[i]   += f1_score(y_tr, yh_tr, zero_division=0)
+            f1_te[i]   += f1_score(y_te, yh_te, zero_division=0)
 
-    # # average the sums
-    # acc_tr  /= k
-    # acc_te  /= k
-    # prec_tr /= k
-    # prec_te /= k
-    # rec_tr  /= k
-    # rec_te  /= k
-    # f1_tr   /= k
-    # f1_te   /= k
+    # average the sums
+    acc_tr  /= k
+    acc_te  /= k
+    prec_tr /= k
+    prec_te /= k
+    rec_tr  /= k
+    rec_te  /= k
+    f1_tr   /= k
+    f1_te   /= k
 
-    # accuracy = (tp + tn) / (tp + tn + fp + fn)
-    acc_tr = (tp_tr + tn_tr) / (tp_tr + tn_tr + fp_tr + fn_tr)
-    acc_te = (tp_te + tn_te) / (tp_te + tn_te + fp_te + fn_te)
-    # precision = tp / (tp + fp)
-    prec_tr = tp_tr / (tp_tr + fp_tr)
-    prec_te = tp_te / (tp_te + fp_te)
-    # recall = tp / (tp + fn)
-    rec_tr = tp_tr / (tp_tr + fn_tr)
-    rec_te = tp_te / (tp_te + fn_te)
-    # f1 score = 2 * precision * recall / (precision + recall) = 2 * tp / (2 * tp + fp + fn)
-    f1_tr = 2 * prec_tr * rec_tr / (prec_tr + rec_tr)
-    f1_te = 2 * prec_te * rec_te / (prec_te + rec_te)
+    # # accuracy = (tp + tn) / (tp + tn + fp + fn)
+    # acc_tr = (tp_tr + tn_tr) / (tp_tr + tn_tr + fp_tr + fn_tr)
+    # acc_te = (tp_te + tn_te) / (tp_te + tn_te + fp_te + fn_te)
+    # # precision = tp / (tp + fp)
+    # prec_tr = tp_tr / (tp_tr + fp_tr)
+    # prec_te = tp_te / (tp_te + fp_te)
+    # # recall = tp / (tp + fn)
+    # rec_tr = tp_tr / (tp_tr + fn_tr)
+    # rec_te = tp_te / (tp_te + fn_te)
+    # # f1 score = 2 * precision * recall / (precision + recall) = 2 * tp / (2 * tp + fp + fn)
+    # f1_tr = 2 * prec_tr * rec_tr / (prec_tr + rec_tr)
+    # f1_te = 2 * prec_te * rec_te / (prec_te + rec_te)
 
     return acc_tr, acc_te, prec_tr, prec_te, rec_tr, rec_te, f1_tr, f1_te
 
