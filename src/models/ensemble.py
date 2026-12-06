@@ -12,45 +12,47 @@ from src.models.lstm import LSTM
 
 class EnsembleClassifier:
     """ Heterogeneous Ensemble Classifier that uses a majority vote between MLP, LSTM, and SVM to predict. """
-    def __init__(self, lstm_layers : int=3, hidden_size : tuple=(64,)) -> None:
+    def __init__(self,
+                 lstm_layers        : int=2,
+                 lstm_hidden_size   : tuple=(64,),
+                 mlp_hidden_size    :  tuple=(64,64),
+                 alpha              : float=0.0001,
+                 lr                 : float=0.005,
+                 C                  : float=0.1) -> None:
         """
         params
         ------
             lstm_layers : number of LSTM encoder layers
             hidden_size : number of hidden units per layer
+            alpha       : strength of MLP's L2 regularization
+            lr          : learning rate for LSTM
+            C           : SVM's regularization parameter (strength is inversely proportional to C)
         """
         # majority vote between MLP, LSTM, SVM
         self.mlp = MLPClassifier(
-            hidden_layer_sizes=hidden_size,
+            hidden_layer_sizes=mlp_hidden_size,
             activation="relu",
             solver="adam",
-            alpha=0.0001, # for L2 regularization
+            alpha=alpha, # for L2 regularization
             shuffle=True,
             verbose=False # change to False later
         )
         self.lstm = LSTM(
             lstm_layers=lstm_layers,
-            hidden_size=hidden_size,
+            hidden_size=lstm_hidden_size,
             activation=torch.nn.ReLU,
             optimizer=torch.optim.Adam,
-            lr=0.005,
+            lr=lr,
             max_iter=200,
             batch_size=20
         )
         self.svm = SVC(
-            C=0.8, # regularization parameter (strength is inversely proportional to C)
+            C=C, # regularization parameter (strength is inversely proportional to C)
             kernel="poly",
             degree=3,
             verbose=False # change to False later
         )
-        # self.dt = DecisionTreeClassifier(
-        #     criterion="gini",
-        #     splitter="best",
-        #     max_depth=5,
-        #     max_leaf_nodes=100,
-        #     min_samples_split=5,
-        #     min_samples_leaf=10
-        # )
+
    
     def fit(self, X : torch.Tensor, y : torch.Tensor) -> EnsembleClassifier:
         """
@@ -66,7 +68,7 @@ class EnsembleClassifier:
         """
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", category=ConvergenceWarning)
-            
+
             self.mlp.fit(X,y)
             self.lstm.fit(X,y)
             self.svm.fit(X,y)
