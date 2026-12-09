@@ -40,7 +40,8 @@ pip install -r requirements.txt
 
 ## Download Dataset (optional)
 
-Run this to download the dataset (and remove columns with missing values) from the UCI archive
+Run this to download the dataset (and remove columns with missing values) from the UCI archive.
+The preprocessed dataset is already include in this repository, though.
 
 ```sh
 python src/process_dataset.py
