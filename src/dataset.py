@@ -5,7 +5,7 @@ import torch
 from torch.utils.data import Dataset
 
 # we want to predict the tumor case: 0 (without tumors), 1 (with tumors)
-TARGET_COL = "Case Type"
+TARGET_COL = "Tumour Case"
 
 
 def get_dataset(path : str="dataset.csv") -> tuple[torch.Tensor, torch.Tensor]:
