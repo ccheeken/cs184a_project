@@ -1,7 +1,6 @@
 # LSTM module for EnsembleClassifier
 
 import torch
-import tqdm
 from src.dataset import NF1_Dataset
 
 

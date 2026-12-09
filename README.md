@@ -5,16 +5,22 @@ Team members:
 - Sarah Matsuura (matsuus1@uci.edu)
 - Tanya Sastrasinh (tsastras@uci.edu)
 
-## File Descriptions (TODO)
+## File Descriptions
 
 - `project.ipynb` : Jupyter notebook that demonstrates our project.
 - `project.html` : An .html version of our notebook above, so it's easier to see cell outputs.
 - `dataset.csv` : The Neurofibromatosis Type 1 preprocessed dataset with columns with missing values removed.
 - `README.md` : Contains 1 line descriptions of each file in this directory.
 - `.gitignore` : Contains files to not track when using Git.
-- `src/`
+- **src/**
   - `process_dataset.py` : Run this file to download the Neurofibromatosis Type 1 dataset, extract our desired features, and save as `dataset.csv`.
-  - `file` : 1 line descriptions TODO!!!
+  - `dataset.py` : Contains the `get_dataset` function, which extracts input and output tensors from the `dataset.csv` file, and the `NF1_Dataset` class, to be passed into `torch.utils.data.DataLoader` to help with batched training.
+  - `cross_val.py` : Contains `grid_search` and `plot_hyperparam` functions, which are to be used when exploring hyperparameters in cross validation.
+  - `eval.py` : Contains the `print_metrics` function, which prints the accuracy, precision, recall, and F1-score of the true and predicted labels.
+  - **models/**
+    - `cnn.py` : Contains the `CNN1D` class, along with `fit()` (training) and `predict()` methods.
+    - `ensemble.py` : Contains the `EnsembleClassifier` class, along with `fit()` (training) and `predict()` methods.
+    - `lstm.py` : contains the `LSTM` class, along with `fit()` (training) and `predict()` methods
 
 ## Requirements
 
