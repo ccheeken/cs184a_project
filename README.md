@@ -7,8 +7,10 @@ Team members:
 
 ## File Descriptions
 
-- `project.ipynb` : Jupyter notebook that demonstrates our project.
-- `project.html` : An .html version of our notebook above, so it's easier to see cell outputs.
+- `project.ipynb` : Jupyter notebook that demonstrates our project, it's a shortened version of `full_project.ipynb` so that all cells execute in under 1 minute.
+- `project.html` : An .html version of our notebook above.
+- `full_project.ipynb` : A longer Jupyter notebook that demonstrates our project in full, but it takes more than 1 minute to execute.
+- `full_project.html` : An .html version of the notebook above, so it's easier to see cell outputs.
 - `dataset.csv` : The Neurofibromatosis Type 1 preprocessed dataset with columns with missing values removed.
 - `README.md` : Contains 1 line descriptions of each file in this directory.
 - `.gitignore` : Contains files to not track when using Git.
